@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "china-data-mcp"
+version = "0.1.0"
+description = "Model Context Protocol (MCP) server & CLI for structured China commerce, social & POI data (Meituan, Dianping, Xiaohongshu/RedNote, Douyin, Weibo, 1688/Taobao to Shopify) via Identity-Verified Apify Actors."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "wangyanshang" }
+]
+keywords = [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "china-data",
+    "meituan",
+    "dianping",
+    "xiaohongshu",
+    "rednote",
+    "douyin",
+    "weibo",
+    "shopify",
+    "apify",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://github.com/wangyanshang/china-data-mcp"
+Repository = "https://github.com/wangyanshang/china-data-mcp"
+Issues = "https://github.com/wangyanshang/china-data-mcp/issues"
+
+[project.scripts]
+china-data-mcp = "china_data_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["china_data_mcp*"]
