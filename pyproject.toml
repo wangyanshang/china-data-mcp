@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "china-data-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Model Context Protocol (MCP) server & CLI for structured China commerce, social & POI data (Meituan, Dianping, Xiaohongshu/RedNote, Douyin, Weibo, 1688/Taobao to Shopify) via Identity-Verified Apify Actors."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -23,8 +23,10 @@ keywords = [
     "rednote",
     "douyin",
     "weibo",
+    "1688",
     "shopify",
     "apify",
+    "dataset",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

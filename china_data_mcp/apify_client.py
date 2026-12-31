@@ -10,8 +10,36 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Any, Callable
 
+from . import __version__
+
 APIFY_API_BASE = "https://api.apify.com/v2"
 APIFY_NAMESPACE = "edgy_dock"
+APIFY_TOKEN_DOCS_URL = "https://console.apify.com/settings/integrations"
+APIFY_PROFILE_URL = "https://apify.com/edgy_dock"
+VERIFIED_ACTOR_URLS = (
+    "https://apify.com/edgy_dock/meituan-dianping-scraper",
+    "https://apify.com/edgy_dock/xiaohongshu-rednote-scraper",
+    "https://apify.com/edgy_dock/china-shopify-importer",
+    "https://apify.com/edgy_dock/douyin-tiktok-cn-scraper",
+    "https://apify.com/edgy_dock/weibo-scraper",
+    "https://apify.com/edgy_dock/federal-register-rule-monitor",
+    "https://apify.com/edgy_dock/pypi-release-intelligence",
+)
+CUSTOM_DATASET_ISSUE_URL = (
+    "https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml"
+)
+SAMPLES_DIR_URL = "https://github.com/wangyanshang/china-data-mcp/tree/main/samples"
+
+MISSING_TOKEN_MESSAGE = (
+    "Missing APIFY_TOKEN environment variable. "
+    f"1) Get a free Apify API token ($5/mo included platform credit) at {APIFY_TOKEN_DOCS_URL} "
+    "and export APIFY_TOKEN='apify_api_...'. "
+    f"2) Browse or run all 7 Identity-Verified Actors directly at {APIFY_PROFILE_URL} "
+    f"({', '.join(VERIFIED_ACTOR_URLS)}). "
+    "3) Need a turnkey bulk China dataset ($49/$99/$199, 24h CSV/JSON/Parquet delivery, no token required)? "
+    f"Inspect 5 schema-aligned sample files at {SAMPLES_DIR_URL}, "
+    f"open a 1-click dataset order at {CUSTOM_DATASET_ISSUE_URL}, or email support@mailezhi.cn."
+)
 
 
 class ApifyClientError(RuntimeError):
@@ -94,9 +122,7 @@ class ApifyActorClient:
     ) -> list[dict[str, Any]]:
         token = self.token or os.environ.get("APIFY_TOKEN", "").strip()
         if not token:
-            raise ApifyClientError(
-                "Missing APIFY_TOKEN environment variable. Get a free API token at https://console.apify.com/settings/integrations"
-            )
+            raise ApifyClientError(MISSING_TOKEN_MESSAGE)
 
         url = self.build_actor_run_url(
             actor_slug,
@@ -108,7 +134,7 @@ class ApifyActorClient:
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "china-data-mcp/0.1.0",
+            "User-Agent": f"china-data-mcp/{__version__}",
         }
         payload = json.dumps(actor_input, ensure_ascii=False).encode("utf-8")
         resp = self._transport(url, headers, payload, float(timeout_secs) + 15.0)

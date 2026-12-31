@@ -1,0 +1,67 @@
+[
+  {
+    "source_scrape": "search",
+    "postId": "5120000000000001",
+    "text": "#NewEnergyVehicles# Q4 fast-charging network coverage expanded across Tier-2 cities with 800V stalls.",
+    "authorName": "SampleAutoObserver",
+    "repostsCount": 1240,
+    "commentsCount": 468,
+    "attitudesCount": 5890,
+    "postUrl": "https://m.weibo.cn/detail/5120000000000001",
+    "commentId": null,
+    "userId": "sample_wb_user_001",
+    "createdAt": "2026-12-30T08:15:00+08:00"
+  },
+  {
+    "source_scrape": "search",
+    "postId": "5120000000000002",
+    "text": "Winter travel bookings to Harbin and Changbai Mountain climbed sharply ahead of the New Year holiday.",
+    "authorName": "SampleTravelDigest",
+    "repostsCount": 860,
+    "commentsCount": 312,
+    "attitudesCount": 4120,
+    "postUrl": "https://m.weibo.cn/detail/5120000000000002",
+    "commentId": null,
+    "userId": "sample_wb_user_002",
+    "createdAt": "2026-12-30T10:40:00+08:00"
+  },
+  {
+    "source_scrape": "hot",
+    "postId": "5120000000000003",
+    "text": "Specialty coffee chains in Shanghai and Hangzhou are testing single-origin oat latte seasonal menus.",
+    "authorName": "SampleRetailPulse",
+    "repostsCount": 540,
+    "commentsCount": 195,
+    "attitudesCount": 2980,
+    "postUrl": "https://m.weibo.cn/detail/5120000000000003",
+    "commentId": null,
+    "userId": "sample_wb_user_003",
+    "createdAt": "2026-12-30T13:20:00+08:00"
+  },
+  {
+    "source_scrape": "search",
+    "postId": "5120000000000004",
+    "text": "Consumer electronics trade-in subsidies boosted Q4 smart home appliance replacement demand nationwide.",
+    "authorName": "SampleMacroBrief",
+    "repostsCount": 2150,
+    "commentsCount": 730,
+    "attitudesCount": 9410,
+    "postUrl": "https://m.weibo.cn/detail/5120000000000004",
+    "commentId": null,
+    "userId": "sample_wb_user_004",
+    "createdAt": "2026-12-30T16:05:00+08:00"
+  },
+  {
+    "source_scrape": "search",
+    "postId": "5120000000000005",
+    "text": "Cross-border e-commerce sellers report faster small-batch fulfillment from Yiwu and Shenzhen hubs.",
+    "authorName": "SampleTradeMonitor",
+    "repostsCount": 690,
+    "commentsCount": 224,
+    "attitudesCount": 3350,
+    "postUrl": "https://m.weibo.cn/detail/5120000000000005",
+    "commentId": null,
+    "userId": "sample_wb_user_005",
+    "createdAt": "2026-12-30T19:30:00+08:00"
+  }
+]

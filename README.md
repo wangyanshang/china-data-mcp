@@ -13,56 +13,30 @@ No local cookies, no headless browser maintenance, and no third-party Python dep
 
 ---
 
-## Done-For-You Bulk China Datasets ($49–$199 Flat Fee · 24h Delivery)
+## Done-For-You Bulk China Datasets ($49 / $99 / $199 Flat Fee · 24h Delivery)
 
-Need clean, deduplicated, analysis-ready China datasets without managing scrapers, Chinese proxies, or schema normalization? Order a fixed-price batch export with a **free 25–50 row sample preview before payment**:
+Need clean, deduplicated, analysis-ready China datasets without managing scrapers, Chinese proxies, or schema normalization? Inspect the 5 schema-aligned sample files below in 10 seconds, then place a 1-click fixed-price order with a **free 25–50 row sample preview before payment**:
 
-| Tier | Scope & Row Budget | Output Formats | Flat Fee | Turnaround |
+| Tier | Scope & Row Budget | Output Formats & Turnaround | Flat Fee | 1-Click Prefilled Order |
 |---|---|---|---:|---|
-| **Starter Batch** | Up to **10,000** cleaned rows (1 platform, up to 3 cities or keywords) | UTF-8 **CSV + JSON** | **$49** | **24 hours** |
-| **Growth Batch** | Up to **50,000** cleaned & deduplicated rows (multi-city / multi-keyword + comments or deals) | **CSV + JSON + Parquet** | **$99** | **24 hours** |
-| **Enterprise / Custom** | **100,000+** rows, EN translation, 28-col Shopify catalog, custom schema, or recurring feed | **Parquet + CSV + JSON** | **$199** | **24–48 hours** |
+| **Starter** | **≤5,000** cleaned rows (1 platform, focused cities/keywords) | UTF-8 **CSV / JSON / Parquet** · **24h** | **$49** | [**Order Starter ($49) →**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BStarter%20%2449%5D%20Custom%20China%20Dataset%20%28%E2%89%A45k%20rows%29&labels=custom-dataset,commercial-request) |
+| **Growth** | **≤25,000** cleaned & deduplicated rows (multi-city / multi-keyword export) | **CSV / JSON / Parquet** · **24h** | **$99** | [**Order Growth ($99) →**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BGrowth%20%2499%5D%20Multi-City%20China%20Dataset%20%28%E2%89%A425k%20rows%29&labels=custom-dataset,commercial-request) |
+| **Pro** | **≤100,000** rows, EN translation & **Shopify 28-column import catalog** customization | **CSV / JSON / Parquet / Shopify CSV** · **24–48h** | **$199** | [**Order Pro ($199) →**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BPro%20%24199%5D%20Enterprise%20%2F%20Shopify%20China%20Dataset%20%28%E2%89%A4100k%20rows%29&labels=custom-dataset,commercial-request) |
 
-### Desensitized Sample Output Previews
+### 10-Second Schema Inspection (`samples/` · 1:1 Live Actor Schema, 100% Desensitized)
 
-<details open>
-<summary><strong>1. Meituan / Dianping POIs</strong> (<code>shopId, name, cityName, districtName, category, avgScore, avgPrice, allCommentNum, dealsCount</code>)</summary>
+Every file in [`samples/`](samples/) contains 5 synthetic, PII-free JSON records matching our live Apify Actor dataset schemas 1:1:
 
-```json
-{"source":"search","shopId":"H6jEARbpZrXRecCg","name":"Siji Minfu Roast Duck (Qianmen)","cityName":"北京","districtName":"西城区","category":"烤鸭","avgScore":4.7,"avgPrice":159.0,"allCommentNum":12480,"dealsCount":6,"shopUrl":"https://www.dianping.com/shop/H6jEARbpZrXRecCg"}
-```
-
-</details>
-
-<details>
-<summary><strong>2. Xiaohongshu / RedNote Notes</strong> (<code>noteId, title, authorNickname, likedCount, collectedCount, commentCount, noteUrl</code>)</summary>
-
-```json
-{"source":"search","noteId":"67890abcdef1234567890abc","title":"Minimalist Winter Barrier Cream Wear Test","authorNickname":"SkincareLab_CN","likedCount":12400,"collectedCount":3890,"commentCount":412,"noteUrl":"https://www.xiaohongshu.com/explore/67890abcdef1234567890abc"}
-```
-
-</details>
-
-<details>
-<summary><strong>3. Douyin / Weibo Trends</strong> (<code>source, postId, title/text, author, playCount/repostsCount, commentCount, likeCount</code>)</summary>
-
-```json
-{"source":"search","platform":"douyin","awemeId":"7451234567890123456","title":"2026 Camping Espresso Maker Field Review","authorNickname":"OutdoorGearCN","playCount":482000,"diggCount":18600,"commentCount":940}
-```
-
-</details>
-
-<details>
-<summary><strong>4. 1688 / Taobao → Shopify 28-Col Feed</strong> (<code>handle, titleEn, vendor, variantsCount, minShopifyPrice, currency, moq</code>)</summary>
-
-```json
-{"handle":"portable-titanium-pour-over-kettle","titleEn":"Portable Titanium Pour-Over Coffee Kettle (600ml)","vendor":"CN-FACTORY-042","variantsCount":4,"minShopifyPrice":34.9,"currency":"USD","moq":20,"sourceUrl":"https://detail.1688.com/offer/700000000001.html"}
-```
-
-</details>
+| Dataset | Sample File (5 Rows) | Backing Verified Actor | Key Fields |
+|---|---|---|---|
+| **Meituan / Dianping POIs & Deals** | [`samples/meituan_dianping_poi_sample.json`](samples/meituan_dianping_poi_sample.json) | [`meituan-dianping-scraper`](https://apify.com/edgy_dock/meituan-dianping-scraper) (`v0.5.8`, #1 Ranked) | `source, shopId, name, cityName, districtName, areaName, category, avgPrice, avgScore, allCommentNum, shopUrl, dealId, price, latitude, longitude` |
+| **Xiaohongshu / RedNote Notes** | [`samples/xiaohongshu_rednote_notes_sample.json`](samples/xiaohongshu_rednote_notes_sample.json) | [`xiaohongshu-rednote-scraper`](https://apify.com/edgy_dock/xiaohongshu-rednote-scraper) (`v0.2.6`) | `source, noteId, title, authorNickname, likedCount, collectedCount, commentCount, noteUrl, userId, createdAt` |
+| **1688 / Taobao → Shopify Products** | [`samples/china_shopify_1688_products_sample.json`](samples/china_shopify_1688_products_sample.json) | [`china-shopify-importer`](https://apify.com/edgy_dock/china-shopify-importer) (`v0.1.7`) | `handle, titleEn, vendor, variantsCount, minShopifyPrice, currency, moq, sourceUrl` |
+| **Douyin (TikTok China) Videos** | [`samples/douyin_videos_sample.json`](samples/douyin_videos_sample.json) | [`douyin-tiktok-cn-scraper`](https://apify.com/edgy_dock/douyin-tiktok-cn-scraper) (`v0.2.6`) | `source, awemeId, title, authorNickname, diggCount, playCount, commentCount, awemeUrl, userId, createdAt` |
+| **Weibo Posts & Hot Topics** | [`samples/weibo_posts_sample.json`](samples/weibo_posts_sample.json) | [`weibo-scraper`](https://apify.com/edgy_dock/weibo-scraper) (`v0.2.6`) | `source_scrape, postId, text, authorName, repostsCount, commentsCount, attitudesCount, postUrl, userId, createdAt` |
 
 **Zero-friction 24h order entry:**
-- **GitHub Structured Form (fastest):** [**Open a Custom Dataset Request Issue →**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml)
+- **1-Click GitHub Order Form (fastest):** [Starter $49](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BStarter%20%2449%5D%20Custom%20China%20Dataset%20%28%E2%89%A45k%20rows%29&labels=custom-dataset,commercial-request) · [Growth $99](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BGrowth%20%2499%5D%20Multi-City%20China%20Dataset%20%28%E2%89%A425k%20rows%29&labels=custom-dataset,commercial-request) · [Pro $199](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BPro%20%24199%5D%20Enterprise%20%2F%20Shopify%20China%20Dataset%20%28%E2%89%A4100k%20rows%29&labels=custom-dataset,commercial-request) · [Blank Form](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml)
 - **Confidential / NDA briefs:** Email **`support@mailezhi.cn`** with platform, keywords/cities, target row count, and desired format (`CSV / JSON / Parquet`).
 
 ---

@@ -147,6 +147,11 @@ class TestChinaDataMCP(unittest.TestCase):
         body = json.loads(resp["result"]["content"][0]["text"])
         self.assertFalse(body["ok"])
         self.assertIn("APIFY_TOKEN", body["error"])
+        self.assertIn("https://console.apify.com/settings/integrations", body["error"])
+        self.assertIn("https://apify.com/edgy_dock/meituan-dianping-scraper", body["error"])
+        self.assertIn("https://apify.com/edgy_dock/weibo-scraper", body["error"])
+        self.assertIn("template=custom-dataset-request.yml", body["error"])
+        self.assertIn("support@mailezhi.cn", body["error"])
 
     def test_http_error_returns_structured_tool_error(self) -> None:
         def failing_transport(_url: str, _headers: dict[str, str], _payload: bytes, _timeout: float) -> HttpResponse:
