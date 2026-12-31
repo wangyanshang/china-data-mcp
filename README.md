@@ -7,10 +7,108 @@
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-wangyanshang-china-data-mcp-c8848786/badge.svg)](https://www.tensorblock.co/mcp/servers/github-wangyanshang-china-data-mcp-c8848786)
 [![china-data-mcp MCP server](https://glama.ai/mcp/servers/wangyanshang/china-data-mcp/badges/score.svg)](https://glama.ai/mcp/servers/wangyanshang/china-data-mcp)
 
-
 A zero-dependency **Model Context Protocol (MCP) server & CLI** that lets **Claude Desktop, Claude Code, Cursor, Windsurf**, and any MCP-compatible AI agent query structured **China commerce, social media, and local POI data** in one tool call — powered by **7 Identity-Verified Apify Actors** (including the **#1 ranked Actor for Meituan & Dianping** on Apify Store).
 
-No local cookies, no headless browser maintenance, and no third-party Python dependencies — just bring your own free or paid `APIFY_TOKEN`.
+No local cookies, no headless browser maintenance, and no third-party Python dependencies — just run via `uvx` with your free or paid `APIFY_TOKEN`, or order a turnkey cleaned dataset delivered in 24 hours.
+
+---
+
+## Done-For-You Bulk China Datasets ($49–$199 Flat Fee · 24h Delivery)
+
+Need clean, deduplicated, analysis-ready China datasets without managing scrapers, Chinese proxies, or schema normalization? Order a fixed-price batch export with a **free 25–50 row sample preview before payment**:
+
+| Tier | Scope & Row Budget | Output Formats | Flat Fee | Turnaround |
+|---|---|---|---:|---|
+| **Starter Batch** | Up to **10,000** cleaned rows (1 platform, up to 3 cities or keywords) | UTF-8 **CSV + JSON** | **$49** | **24 hours** |
+| **Growth Batch** | Up to **50,000** cleaned & deduplicated rows (multi-city / multi-keyword + comments or deals) | **CSV + JSON + Parquet** | **$99** | **24 hours** |
+| **Enterprise / Custom** | **100,000+** rows, EN translation, 28-col Shopify catalog, custom schema, or recurring feed | **Parquet + CSV + JSON** | **$199** | **24–48 hours** |
+
+### Desensitized Sample Output Previews
+
+<details open>
+<summary><strong>1. Meituan / Dianping POIs</strong> (<code>shopId, name, cityName, districtName, category, avgScore, avgPrice, allCommentNum, dealsCount</code>)</summary>
+
+```json
+{"source":"search","shopId":"H6jEARbpZrXRecCg","name":"Siji Minfu Roast Duck (Qianmen)","cityName":"北京","districtName":"西城区","category":"烤鸭","avgScore":4.7,"avgPrice":159.0,"allCommentNum":12480,"dealsCount":6,"shopUrl":"https://www.dianping.com/shop/H6jEARbpZrXRecCg"}
+```
+
+</details>
+
+<details>
+<summary><strong>2. Xiaohongshu / RedNote Notes</strong> (<code>noteId, title, authorNickname, likedCount, collectedCount, commentCount, noteUrl</code>)</summary>
+
+```json
+{"source":"search","noteId":"67890abcdef1234567890abc","title":"Minimalist Winter Barrier Cream Wear Test","authorNickname":"SkincareLab_CN","likedCount":12400,"collectedCount":3890,"commentCount":412,"noteUrl":"https://www.xiaohongshu.com/explore/67890abcdef1234567890abc"}
+```
+
+</details>
+
+<details>
+<summary><strong>3. Douyin / Weibo Trends</strong> (<code>source, postId, title/text, author, playCount/repostsCount, commentCount, likeCount</code>)</summary>
+
+```json
+{"source":"search","platform":"douyin","awemeId":"7451234567890123456","title":"2026 Camping Espresso Maker Field Review","authorNickname":"OutdoorGearCN","playCount":482000,"diggCount":18600,"commentCount":940}
+```
+
+</details>
+
+<details>
+<summary><strong>4. 1688 / Taobao → Shopify 28-Col Feed</strong> (<code>handle, titleEn, vendor, variantsCount, minShopifyPrice, currency, moq</code>)</summary>
+
+```json
+{"handle":"portable-titanium-pour-over-kettle","titleEn":"Portable Titanium Pour-Over Coffee Kettle (600ml)","vendor":"CN-FACTORY-042","variantsCount":4,"minShopifyPrice":34.9,"currency":"USD","moq":20,"sourceUrl":"https://detail.1688.com/offer/700000000001.html"}
+```
+
+</details>
+
+**Zero-friction 24h order entry:**
+- **GitHub Structured Form (fastest):** [**Open a Custom Dataset Request Issue →**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml)
+- **Confidential / NDA briefs:** Email **`support@mailezhi.cn`** with platform, keywords/cities, target row count, and desired format (`CSV / JSON / Parquet`).
+
+---
+
+## 1-Click Setup via `uvx` (Claude Desktop / Cursor / Windsurf)
+
+Requires **Python 3.10+** (zero third-party dependencies). Get a free `APIFY_TOKEN` (`$5/mo` included platform credit) at [Apify Console → Integrations](https://console.apify.com/settings/integrations).
+
+### Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`), or Windsurf (`mcp_config.json`)
+
+```json
+{
+  "mcpServers": {
+    "china-data": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/wangyanshang/china-data-mcp",
+        "china-data-mcp"
+      ],
+      "env": {
+        "APIFY_TOKEN": "apify_api_YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}
+```
+
+### Quick Terminal Test with `uvx` or `pip`
+
+```bash
+# Run MCP stdio server directly with uvx (zero pre-install)
+APIFY_TOKEN="apify_api_YOUR_TOKEN_HERE" uvx --from git+https://github.com/wangyanshang/china-data-mcp china-data-mcp
+
+# Or list all 7 bundled tools
+uvx --from git+https://github.com/wangyanshang/china-data-mcp china-data-mcp list-tools
+
+# Or install globally via pip
+pip install git+https://github.com/wangyanshang/china-data-mcp.git
+```
+
+### Claude Code CLI
+
+```bash
+claude mcp add china-data -e APIFY_TOKEN=apify_api_YOUR_TOKEN_HERE -- uvx --from git+https://github.com/wangyanshang/china-data-mcp china-data-mcp
+```
 
 ---
 
@@ -28,76 +126,9 @@ All 7 backing Actors are published under the verified [`edgy_dock`](https://apif
 | `us_federal_register_monitor` | **US Federal Register** | Final rules, proposed rules, agency slugs, tariff/trade/compliance filings | [federal-register-rule-monitor](https://apify.com/edgy_dock/federal-register-rule-monitor) |
 | `pypi_release_intelligence` | **PyPI Ecosystem** | Package release history, wheel availability, upload timestamps, yanked status | [pypi-release-intelligence](https://apify.com/edgy_dock/pypi-release-intelligence) |
 
----
+### Example Agent Prompts
 
-## 1-Minute Setup (Claude Desktop / Claude Code / Cursor / Windsurf)
-
-### 1. Install
-
-Requires **Python 3.10+** (zero third-party dependencies):
-
-```bash
-pip install git+https://github.com/wangyanshang/china-data-mcp.git
-```
-
-Or run directly without pre-installing via `uvx`:
-
-```bash
-uvx --from git+https://github.com/wangyanshang/china-data-mcp.git china-data-mcp
-```
-
-### 2. Get your `APIFY_TOKEN`
-
-Sign in to [Apify Console → Integrations](https://console.apify.com/settings/integrations) (free tier includes `$5/mo` platform credit) and copy your personal API token.
-
-### 3. Add to your MCP Client Config
-
-#### Claude Desktop (`claude_desktop_config.json`) / Cursor (`.cursor/mcp.json`) / Windsurf (`mcp_config.json`)
-
-```json
-{
-  "mcpServers": {
-    "china-data": {
-      "command": "china-data-mcp",
-      "args": ["serve"],
-      "env": {
-        "APIFY_TOKEN": "apify_api_YOUR_TOKEN_HERE"
-      }
-    }
-  }
-}
-```
-
-Or with `uvx` (zero manual install):
-
-```json
-{
-  "mcpServers": {
-    "china-data": {
-      "command": "uvx",
-      "args": [
-        "--from",
-        "git+https://github.com/wangyanshang/china-data-mcp.git",
-        "china-data-mcp",
-        "serve"
-      ],
-      "env": {
-        "APIFY_TOKEN": "apify_api_YOUR_TOKEN_HERE"
-      }
-    }
-  }
-}
-```
-
-#### Claude Code CLI
-
-```bash
-claude mcp add china-data -e APIFY_TOKEN=apify_api_YOUR_TOKEN_HERE -- china-data-mcp serve
-```
-
-### 4. Example Agent Prompts
-
-Once connected, simply ask Claude / Cursor:
+Once connected, ask Claude Desktop / Cursor / Windsurf:
 - *"Use `meituan_dianping_scrape` to find top-rated specialty coffee shops in Shanghai (`上海`, keyword `咖啡`, `maxItems: 10`) and summarize average spend and top recommended dishes."*
 - *"Search RedNote via `xiaohongshu_rednote_scrape` for `露营装备` (camping gear), sorted by `most_liked`, and identify the top 5 product pain points."*
 - *"Monitor Weibo public sentiment on keyword `新能源汽车` using `weibo_scrape`."*
@@ -106,8 +137,6 @@ Once connected, simply ask Claude / Cursor:
 ---
 
 ## Standalone CLI Usage
-
-You can also invoke any tool directly from your terminal or CI pipelines:
 
 ```bash
 # List all 7 tools & store links
@@ -118,25 +147,6 @@ export APIFY_TOKEN="apify_api_YOUR_TOKEN_HERE"
 china-data-mcp call meituan_dianping_scrape \
   --args '{"city": "北京", "searchKeywords": ["火锅"], "maxItems": 5}'
 ```
-
----
-
-## Done-For-You Bulk China Dataset Export & Custom Scraper ($49–$199 Flat Fee · 24–48h Delivery)
-
-Don't want to configure scrapers, manage proxies, or deduplicate multi-city Chinese datasets yourself?
-
-We provide **turnkey, cleaned, analysis-ready China datasets** for market research firms, cross-border e-commerce teams, brand analysts, and quant/AI researchers:
-
-| Package | Volume & Scope | Deliverables | Flat Fee | Turnaround |
-|---|---|---|---|---|
-| **Starter Export** | Up to **10,000** cleaned rows (1 platform, up to 3 cities/keywords) | UTF-8 CSV + JSON + summary schema | **$49** | 24–48 hours |
-| **Growth Export** | Up to **50,000** cleaned & deduplicated rows (multi-city / multi-keyword + comments or dishes) | CSV + Parquet + JSON | **$99** | 24–48 hours |
-| **Enterprise / Custom** | **100,000+** rows, custom fields, EN translation, Shopify 28-col catalog, or recurring scheduled feed | Custom schema + Parquet/CSV + optional private Actor | **$199+** | 48 hours |
-
-**How to order (risk-free):**
-1. **Open a structured request** via our [**Custom Dataset Request Form**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml) (or email **`support@mailezhi.cn`** for confidential/NDA briefs).
-2. Receive a **free 25–50 row sample** matching your exact schema before paying.
-3. Complete secure escrow/settlement via **PayPal, GitHub, or Apify Custom Task** and receive your cleaned dataset within 24–48 hours.
 
 ---
 
@@ -152,6 +162,7 @@ python3 -m unittest discover -s tests -v
 
 - This package contains **zero hardcoded credentials** and sends requests exclusively to the official Apify REST API (`https://api.apify.com/v2/...`) using your own `APIFY_TOKEN`.
 - Only public data endpoints exposed through the verified Apify Actors are accessed.
+- Support & custom dataset contact: `support@mailezhi.cn` or [GitHub Issues](https://github.com/wangyanshang/china-data-mcp/issues).
 
 ## License
 
