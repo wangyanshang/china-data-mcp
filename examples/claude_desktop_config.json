@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "china-data": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/wangyanshang/china-data-mcp",
+        "china-data-mcp"
+      ],
+      "env": {
+        "APIFY_TOKEN": "apify_api_YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}

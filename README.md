@@ -9,7 +9,9 @@
 
 A zero-dependency **Model Context Protocol (MCP) server & CLI** that lets **Claude Desktop, Claude Code, Cursor, Windsurf**, and any MCP-compatible AI agent query structured **China commerce, social media, and local POI data** in one tool call — powered by **7 Identity-Verified Apify Actors** (including the **#1 ranked Actor for Meituan & Dianping** on Apify Store).
 
-No local cookies, no headless browser maintenance, and no third-party Python dependencies — just run via `uvx` with your free or paid `APIFY_TOKEN`, or order a turnkey cleaned dataset delivered in 24 hours.
+No local cookies, no headless browser maintenance, and no third-party Python dependencies — just run via `uvx` with your free or paid `APIFY_TOKEN`, test locally with [`examples/`](examples/) and [`samples/`](samples/), or order a turnkey cleaned dataset delivered in 24 hours.
+
+**Quick Navigation:** [Done-For-You Datasets ($49/$99/$199)](#done-for-you-bulk-china-datasets-49--99--199-flat-fee--24h-delivery) · [Schema Samples (`samples/`)](samples/) · [Integration Recipes (`examples/`)](examples/) · [`uvx` 1-Click Setup](#1-click-setup-via-uvx-claude-desktop--cursor--windsurf) · [7 MCP Tools](#included-mcp-tools-7-identity-verified-apify-actors)
 
 ---
 
@@ -83,6 +85,15 @@ pip install git+https://github.com/wangyanshang/china-data-mcp.git
 ```bash
 claude mcp add china-data -e APIFY_TOKEN=apify_api_YOUR_TOKEN_HERE -- uvx --from git+https://github.com/wangyanshang/china-data-mcp china-data-mcp
 ```
+
+### Integration Recipes (`examples/`)
+
+Ready-to-run drop-in configs and a zero-config Python/LangChain demo pipeline live in [`examples/`](examples/):
+
+- **[`examples/README.md`](examples/README.md)** — End-to-end setup index (`uvx` / `pip install git+...` with zero PyPI dependency) & ready-to-paste agent prompts
+- **[`examples/claude_desktop_config.json`](examples/claude_desktop_config.json)** — Claude Desktop 1-click config for Dianping/Meituan POIs & RedNote seeding notes
+- **[`examples/cursor_mcp.json`](examples/cursor_mcp.json)** — Cursor IDE `.cursor/mcp.json` config + agent rules for business-district POIs, RedNote & Douyin
+- **[`examples/langchain_china_to_shopify.py`](examples/langchain_china_to_shopify.py)** — Pull Dianping POI + RedNote buzz + 1688/Taobao products and export a standard Shopify Product Import CSV (run `--demo` offline in <1s with zero API key using [`samples/`](samples/))
 
 ---
 
