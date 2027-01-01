@@ -1,29 +1,33 @@
 # China Data MCP Server (`china-data-mcp`)
 
 [![CI](https://github.com/wangyanshang/china-data-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/wangyanshang/china-data-mcp/actions/workflows/ci.yml)
+[![Storefront](https://img.shields.io/badge/Storefront-Live%20Dataset%20Packs-10B981.svg)](https://wangyanshang.github.io/china-data-mcp/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-green.svg)](https://www.python.org/)
 [![Apify Identity Verified](https://img.shields.io/badge/Apify-Identity%20Verified%20(7%2F7)-00B388.svg)](https://apify.com/edgy_dock)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-wangyanshang-china-data-mcp-c8848786/badge.svg)](https://www.tensorblock.co/mcp/servers/github-wangyanshang-china-data-mcp-c8848786)
 [![china-data-mcp MCP server](https://glama.ai/mcp/servers/wangyanshang/china-data-mcp/badges/score.svg)](https://glama.ai/mcp/servers/wangyanshang/china-data-mcp)
 
+> **Live Storefront & Confidential B2B Orders:** Browse all 4 ready-to-ship 2027 China dataset packs (**$49 / $79 / $99 / $199**) and interactive schema previews at **[wangyanshang.github.io/china-data-mcp](https://wangyanshang.github.io/china-data-mcp/)** — or use [**Confidential Mode (leave sensitive keywords blank for private intake)**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BConfidential+Dataset+Order%5D+Private+Intake+%26+Invoice+Request) for a 4h private transfer & PayPal/Invoice link.
+
 A zero-dependency **Model Context Protocol (MCP) server & CLI** that lets **Claude Desktop, Claude Code, Cursor, Windsurf**, and any MCP-compatible AI agent query structured **China commerce, social media, and local POI data** in one tool call — powered by **7 Identity-Verified Apify Actors** (including the **#1 ranked Actor for Meituan & Dianping** on Apify Store).
 
 No local cookies, no headless browser maintenance, and no third-party Python dependencies — just run via `uvx` with your free or paid `APIFY_TOKEN`, test locally with [`examples/`](examples/) and [`samples/`](samples/), or order a turnkey cleaned dataset delivered in 24 hours.
 
-**Quick Navigation:** [Done-For-You Datasets ($49/$99/$199)](#done-for-you-bulk-china-datasets-49--99--199-flat-fee--24h-delivery) · [Schema Samples (`samples/`)](samples/) · [Integration Recipes (`examples/`)](examples/) · [`uvx` 1-Click Setup](#1-click-setup-via-uvx-claude-desktop--cursor--windsurf) · [7 MCP Tools](#included-mcp-tools-7-identity-verified-apify-actors)
+**Quick Navigation:** [Live Storefront](https://wangyanshang.github.io/china-data-mcp/) · [Confidential B2B Order](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BConfidential+Dataset+Order%5D+Private+Intake+%26+Invoice+Request) · [Done-For-You Datasets ($49/$79/$99/$199)](#done-for-you-bulk-china-datasets-49--79--99--199-flat-fee--24h-delivery) · [Schema Samples (`samples/`)](samples/) · [Integration Recipes (`examples/`)](examples/) · [`uvx` 1-Click Setup](#1-click-setup-via-uvx-claude-desktop--cursor--windsurf) · [7 MCP Tools](#included-mcp-tools-7-identity-verified-apify-actors)
 
 ---
 
-## Done-For-You Bulk China Datasets ($49 / $99 / $199 Flat Fee · 24h Delivery)
+## Done-For-You Bulk China Datasets ($49 / $79 / $99 / $199 Flat Fee · 24h Delivery)
 
-Need clean, deduplicated, analysis-ready China datasets without managing scrapers, Chinese proxies, or schema normalization? Inspect the 5 schema-aligned sample files below in 10 seconds, then place a 1-click fixed-price order with a **free 25–50 row sample preview before payment**:
+Need clean, deduplicated, analysis-ready China datasets without managing scrapers, Chinese proxies, or schema normalization? Inspect the 5 schema-aligned sample files below in 10 seconds, then place a 1-click fixed-price order (supports **Confidential Mode** — leave sensitive keywords blank for private intake & 4h PayPal/Invoice link) with a **free 25–50 row sample preview before payment**:
 
 | Tier | Scope & Row Budget | Output Formats & Turnaround | Flat Fee | 1-Click Prefilled Order |
 |---|---|---|---:|---|
-| **Starter** | **≤5,000** cleaned rows (1 platform, focused cities/keywords) | UTF-8 **CSV / JSON / Parquet** · **24h** | **$49** | [**Order Starter ($49) →**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BStarter%20%2449%5D%20Custom%20China%20Dataset%20%28%E2%89%A45k%20rows%29&labels=custom-dataset,commercial-request) |
-| **Growth** | **≤25,000** cleaned & deduplicated rows (multi-city / multi-keyword export) | **CSV / JSON / Parquet** · **24h** | **$99** | [**Order Growth ($99) →**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BGrowth%20%2499%5D%20Multi-City%20China%20Dataset%20%28%E2%89%A425k%20rows%29&labels=custom-dataset,commercial-request) |
-| **Pro** | **≤100,000** rows, EN translation & **Shopify 28-column import catalog** customization | **CSV / JSON / Parquet / Shopify CSV** · **24–48h** | **$199** | [**Order Pro ($199) →**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BPro%20%24199%5D%20Enterprise%20%2F%20Shopify%20China%20Dataset%20%28%E2%89%A4100k%20rows%29&labels=custom-dataset,commercial-request) |
+| **Starter** | China Tier-1 Cities Dining & Specialty Retail **5,000-POI** Dataset (Meituan/Dianping schema) | UTF-8 **CSV / JSON / Parquet** · **24h** | **$49** | [**Order Starter ($49) →**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BStarter%20%2449%5D%20Custom%20China%20Dataset%20%28%E2%89%A45k%20rows%29&labels=custom-dataset,commercial-request) |
+| **Growth** | Xiaohongshu (RedNote) & Douyin Consumer Trend Benchmark **10,000-Post** Dataset | **CSV / JSON / Parquet** · **24h** | **$79** | [**Order Growth ($79) →**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BGrowth%20%2479%5D%20RedNote%20%26%20Douyin%2010k%20Benchmark&labels=custom-dataset,commercial-request) |
+| **Pro** | 1688-to-Shopify Cross-Border Winning Product **5,000-SKU** Catalog (EN titles + variant pricing) | **28-col Shopify CSV / JSON / Parquet** · **24h** | **$99** | [**Order Pro ($99) →**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BPro%20%2499%5D%201688-to-Shopify%205k%20SKU%20Catalog&labels=custom-dataset,commercial-request) |
+| **Custom** | Tailored Multi-City / Custom Keyword Bulk Extraction (**up to 100,000 rows**) | **CSV / JSON / Parquet / Shopify CSV** · **24–48h** | **$199** | [**Order Custom ($199) →**](https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&title=%5BCustom%20%24199%5D%20Bulk%20Extraction%20%28%E2%89%A4100k%20rows%29&labels=custom-dataset,commercial-request) |
 
 ### 10-Second Schema Inspection (`samples/` · 1:1 Live Actor Schema, 100% Desensitized)
 

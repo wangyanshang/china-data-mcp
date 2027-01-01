@@ -1,57 +1,67 @@
-name: Custom China Dataset / Bulk Export Request ($49-$199+)
-description: Request a cleaned, ready-to-analyze bulk dataset (10k-100k+ rows in CSV/Parquet/JSON) or custom scraper delivery within 24-48 hours.
+name: Custom China Dataset / Confidential B2B Order ($49-$199)
+description: Order a ready-to-ship 2027 China dataset pack ($49/$79/$99) or request tailored bulk extraction ($199) in public or Confidential Mode (4h private intake).
 title: "[Custom Dataset] "
 labels: ["custom-dataset", "commercial-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        ### Done-For-You Bulk China Dataset Export (24–48h Delivery)
-        Need 10k–100k+ clean rows from **Meituan/Dianping, Xiaohongshu (RedNote), Douyin, Weibo, or 1688/Taobao → Shopify** without maintaining cookies, proxies, or crawlers?
-        Fill out the brief below (or email `support@mailezhi.cn` for private/NDA requests). Settlement available via **PayPal, GitHub, or Apify Custom Task**.
+        ### Done-For-You China Dataset Export & Confidential B2B Intake
+        **Confidential Mode (leave sensitive keywords blank for private intake):** Never expose target brands, competitor stores, or winning SKU keywords in a public Issue. Simply select your **Budget Tier**, choose **Confidential Mode** below, and write `CONFIDENTIAL` in the scope field — we will reply within **4 hours** with a private transfer channel and **PayPal / Commercial Invoice** settlement link (free 25–50 row sample preview included before payment).
+
+        Prefer direct email for NDA briefs? Contact `support@mailezhi.cn`.
+  - type: dropdown
+    id: intake_mode
+    attributes:
+      label: Intake Privacy Mode
+      description: Choose Confidential Mode to keep brand names, cities, and product keywords completely off GitHub.
+      options:
+        - "Confidential Mode (leave sensitive keywords blank for private intake & 4h invoice link)"
+        - "Standard Public Brief (non-sensitive cities/categories OK)"
+    validations:
+      required: true
   - type: dropdown
     id: platform
     attributes:
       label: Target Platform(s)
-      description: Select the primary platform you need extracted.
+      description: Select the primary platform or ready-to-ship dataset pack.
       options:
         - Meituan / Dianping (Restaurants, Retail POI, Ratings, Dishes, Deals)
-        - Xiaohongshu / RedNote (Notes, Creators, Engagement, Comments)
+        - Xiaohongshu / RedNote & Douyin (Consumer Trend Benchmark)
+        - 1688 / Taobao -> Shopify CSV (Translated Multi-Variant Catalog)
         - Douyin / TikTok China (Videos, Trends, Creators, Comments)
         - Weibo (Posts, Sentiment, Hot Search, Comments)
-        - 1688 / Taobao -> Shopify CSV (Translated Multi-Variant Catalog)
-        - Multi-Platform / Custom Source
-    validations:
-      required: true
-  - type: textarea
-    id: scope
-    attributes:
-      label: Target Cities, Keywords, Categories, or URLs
-      description: Describe the exact scope (e.g., "Coffee shops & bakeries in Shanghai + Shenzhen", or "Top 200 trending skincare notes on RedNote").
-      placeholder: |
-        - Cities / Regions:
-        - Keywords / Categories / Sample URLs:
-        - Required fields (e.g., name, rating, address, dishes, comments, SKU variants):
-    validations:
-      required: true
-  - type: dropdown
-    id: volume
-    attributes:
-      label: Estimated Dataset Volume
-      options:
-        - "≤5,000 rows (Starter)"
-        - "≤25,000 rows (Growth)"
-        - "≤100,000 rows (Pro / Shopify / Custom)"
+        - Multi-Platform / Custom Source / Discuss Privately
     validations:
       required: true
   - type: dropdown
     id: budget
     attributes:
-      label: Budget Tier (Flat Fee)
+      label: Package / Budget Tier (Flat Fee)
       options:
-        - "$49 (Starter: ≤5k cleaned rows, 24h CSV/JSON/Parquet)"
-        - "$99 (Growth: ≤25k rows, multi-city / multi-keyword cleaned export)"
-        - "$199 (Pro: ≤100k rows, EN translation & Shopify 28-col catalog customization)"
+        - "$49 (Starter: China Tier-1 Cities Dining & Specialty Retail 5,000-POI Dataset, 24h CSV/JSON/Parquet)"
+        - "$79 (Growth: Xiaohongshu RedNote & Douyin Consumer Trend Benchmark 10,000-Post Dataset)"
+        - "$99 (Pro: 1688-to-Shopify Cross-Border Winning Product 5,000-SKU 28-col Catalog)"
+        - "$199 (Custom: Tailored Multi-City / Custom Keyword Bulk Extraction, up to 100,000 rows)"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Target Cities, Keywords, Categories, or URLs (Optional in Confidential Mode)
+      description: Leave blank or write CONFIDENTIAL if using Confidential Mode — we will collect your exact brief privately within 4h.
+      placeholder: |
+        CONFIDENTIAL — Private Intake (or describe cities, keywords, and required columns)
+    validations:
+      required: false
+  - type: dropdown
+    id: volume
+    attributes:
+      label: Estimated Dataset Volume
+      options:
+        - "5,000 rows (Starter $49 / Pro Shopify $99)"
+        - "10,000 rows (Growth $79)"
+        - "Up to 100,000 rows (Custom $199)"
     validations:
       required: true
   - type: checkboxes
@@ -66,8 +76,8 @@ body:
   - type: input
     id: contact
     attributes:
-      label: Optional Reply Contact / Settlement Preference
-      description: How should we deliver your private sample + download link? (GitHub Issue comment, email, or Apify Custom Task)
-      placeholder: "e.g., GitHub comment + PayPal / Apify Custom Task"
+      label: Optional Reply / Settlement Preference
+      description: How should we send your private sample & PayPal / Invoice link? (GitHub private follow-up, email, or Apify Custom Task)
+      placeholder: "e.g., PayPal Invoice / Apify Custom Task"
     validations:
       required: false

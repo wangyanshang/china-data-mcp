@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>China Data MCP — Verified China Datasets &amp; Live Apify Actors</title>
+  <meta name="description" content="Turnkey cleaned China datasets (Meituan, Dianping, RedNote, Douyin, Weibo, 1688-to-Shopify) with Confidential B2B intake and 7 Identity-Verified Apify Actors.">
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #162033;
+      --border: #24324a;
+      --text: #f3f6fc;
+      --muted: #9aa9c1;
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --sky: #38bdf8;
+      --sky-dim: rgba(56, 189, 248, 0.14);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px var(--emerald-dim);
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 64px 0 44px; }
+    .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .badge.green { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); background: var(--emerald-dim); }
+    .badge.blue { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); background: var(--sky-dim); }
+    .badge.amber { color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); background: var(--amber-dim); }
+    h1 {
+      font-size: clamp(30px, 4.6vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+    }
+    .hero p.lead {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 780px;
+      margin: 0 0 28px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .btn:hover { text-decoration: none; border-color: var(--sky); transform: translateY(-1px); }
+    .btn.primary { background: var(--emerald); color: #052218; border-color: var(--emerald); }
+    .btn.primary:hover { background: #34d399; border-color: #34d399; }
+    .btn.secondary { background: var(--sky-dim); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); }
+    .btn.small { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* Sections */
+    section { padding: 40px 0; }
+    .section-head { margin-bottom: 24px; }
+    .section-head h2 { font-size: 26px; margin: 0 0 8px; letter-spacing: -0.015em; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 760px; }
+
+    /* Dataset Packs Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card.highlight { border-color: rgba(16, 185, 129, 0.55); background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--surface) 45%); }
+    .tier-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--emerald); }
+    .price { font-size: 34px; font-weight: 800; line-height: 1.05; }
+    .price span { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+    .card h3 { margin: 0; font-size: 16px; line-height: 1.35; }
+    .card p.desc { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+    .specs { margin: 0; padding: 0; list-style: none; font-size: 13px; color: #cbd5e1; display: flex; flex-direction: column; gap: 6px; }
+    .specs li::before { content: "- "; color: var(--emerald); font-weight: 700; }
+    .card-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+
+    /* Confidential Banner */
+    .confidential-box {
+      background: linear-gradient(135deg, #10243a 0%, #102a2a 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 780px) { .confidential-box { grid-template-columns: 1fr; } }
+    .confidential-box h2 { margin: 0 0 10px; font-size: 24px; }
+    .confidential-box p { margin: 0 0 14px; color: #cbd5e1; font-size: 15px; }
+    .conf-steps { margin: 0; padding-left: 18px; color: #dbeafe; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .conf-cta { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+    .conf-note { font-size: 12px; color: var(--muted); text-align: center; }
+
+    /* Actors Grid */
+    .grid-actors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .actor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .actor-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .actor-name { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--text); }
+    .actor-desc { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+
+    /* Samples */
+    .sample-list { display: flex; flex-direction: column; gap: 12px; }
+    details.sample {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    details.sample summary {
+      cursor: pointer;
+      padding: 15px 18px;
+      font-weight: 600;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.sample summary::-webkit-details-marker { display: none; }
+    details.sample summary::after { content: "View JSON Schema"; font-size: 12px; color: var(--sky); font-weight: 600; }
+    details.sample[open] summary::after { content: "Hide JSON"; }
+    details.sample pre {
+      margin: 0;
+      padding: 16px 18px;
+      background: #070b12;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: #d1fae5;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* Setup code block */
+    .code-panel {
+      background: #070b12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+    .code-panel code { font-family: var(--mono); }
+
+    /* Release history */
+    .history-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .history-item {
+      display: grid;
+      grid-template-columns: 120px 100px 1fr;
+      gap: 14px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      align-items: baseline;
+    }
+    .history-item:last-child { border-bottom: none; }
+    .history-date { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .history-ver { font-family: var(--mono); font-size: 13px; color: var(--emerald); font-weight: 700; }
+    @media (max-width: 640px) { .history-item { grid-template-columns: 1fr; gap: 4px; } }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>china-data-mcp</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#datasets">Dataset Packs</a>
+        <a href="#confidential">Confidential B2B Order</a>
+        <a href="#actors">7 Apify Actors</a>
+        <a href="#samples">JSON Samples</a>
+        <a href="#setup">uvx Setup</a>
+        <a href="https://github.com/wangyanshang/china-data-mcp">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="badge-row">
+          <span class="badge green">7/7 Apify Identity Verified</span>
+          <span class="badge amber">#1 Ranked: Meituan &amp; Dianping</span>
+          <span class="badge blue">24h Delivery &middot; Free 25-Row Sample</span>
+          <span class="badge">Zero Python Dependencies (uvx)</span>
+        </div>
+        <h1>Structured China Market Datasets &amp; MCP Tools — Without Proxies or Cookies</h1>
+        <p class="lead">
+          Order ready-to-ship cleaned datasets from Meituan, Dianping, Xiaohongshu (RedNote), Douyin, Weibo, and 1688-to-Shopify catalogs — or run 7 Identity-Verified Apify Actors directly inside Claude Desktop, Cursor, and Windsurf.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&amp;title=%5BConfidential+Dataset+Order%5D+Private+Intake+%26+Invoice+Request">Confidential B2B Order &amp; Invoice &rarr;</a>
+          <a class="btn secondary" href="#datasets">Browse Ready-To-Ship Packs ($49–$199)</a>
+          <a class="btn" href="https://apify.com/edgy_dock">Open Apify Store (7 Actors)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="datasets">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ready-To-Ship 2027 China Dataset Packs</h2>
+          <p>Fixed-fee flat pricing with zero recurring lock-in. Every pack includes deduplicated records in analytics-ready schemas and a complimentary 25-to-50 row schema preview before invoice settlement.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card">
+            <div class="tier-label">Starter</div>
+            <div class="price">$49<span>flat fee</span></div>
+            <h3>China Tier-1 Cities Dining &amp; Specialty Retail 5,000-POI Dataset</h3>
+            <p class="desc">Meituan/Dianping schema covering top-rated restaurants, coffee roasters, and retail storefronts with ratings, spend, coordinates, and group deals.</p>
+            <ul class="specs">
+              <li>5,000 deduplicated POI rows</li>
+              <li>CSV + JSON + Parquet export</li>
+              <li>24h turnaround</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn primary small" href="https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&amp;title=%5BStarter+%2449%5D+Tier-1+Cities+5%2C000-POI+Dataset&amp;labels=custom-dataset,commercial-request">Order Starter ($49)</a>
+              <a class="btn small" href="https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&amp;title=%5BConfidential+Dataset+Order%5D+Private+Intake+%26+Invoice+Request">Confidential Order</a>
+            </div>
+          </article>
+
+          <article class="card highlight">
+            <div class="tier-label">Growth</div>
+            <div class="price">$79<span>flat fee</span></div>
+            <h3>Xiaohongshu (RedNote) &amp; Douyin Consumer Trend Benchmark 10,000-Post Dataset</h3>
+            <p class="desc">Cross-platform engagement benchmark combining note/video titles, creator metrics, likes, collects, comments, and trend tags.</p>
+            <ul class="specs">
+              <li>10,000 cleaned post &amp; video rows</li>
+              <li>Engagement metrics + tags</li>
+              <li>CSV + JSON + Parquet, 24h delivery</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn primary small" href="https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&amp;title=%5BGrowth+%2479%5D+RedNote+and+Douyin+10%2C000-Post+Benchmark&amp;labels=custom-dataset,commercial-request">Order Growth ($79)</a>
+              <a class="btn small" href="https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&amp;title=%5BConfidential+Dataset+Order%5D+Private+Intake+%26+Invoice+Request">Confidential Order</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="tier-label">Pro</div>
+            <div class="price">$99<span>flat fee</span></div>
+            <h3>1688-to-Shopify Cross-Border Winning Product 5,000-SKU Catalog</h3>
+            <p class="desc">PII-scrubbed wholesale sourcing records converted into a Shopify-ready catalog with English titles, MOQ metadata, and USD variant markup pricing.</p>
+            <ul class="specs">
+              <li>5,000 normalized product SKUs</li>
+              <li>28-column Shopify import CSV</li>
+              <li>English titles + variant pricing</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn primary small" href="https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&amp;title=%5BPro+%2499%5D+1688-to-Shopify+5%2C000-SKU+Catalog&amp;labels=custom-dataset,commercial-request">Order Pro ($99)</a>
+              <a class="btn small" href="https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&amp;title=%5BConfidential+Dataset+Order%5D+Private+Intake+%26+Invoice+Request">Confidential Order</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="tier-label">Custom</div>
+            <div class="price">$199<span>flat fee</span></div>
+            <h3>Tailored Multi-City / Custom Keyword Bulk Extraction (up to 100,000 rows)</h3>
+            <p class="desc">Dedicated extraction built to your exact city list, brand keywords, date range, and column mapping across any supported Chinese platform.</p>
+            <ul class="specs">
+              <li>Up to 100,000 deduplicated rows</li>
+              <li>Optional EN translation &amp; Shopify CSV</li>
+              <li>24–48h private delivery link</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn primary small" href="https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&amp;title=%5BCustom+%24199%5D+Tailored+Bulk+Extraction+%28up+to+100k+rows%29&amp;labels=custom-dataset,commercial-request">Order Custom ($199)</a>
+              <a class="btn small" href="https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&amp;title=%5BConfidential+Dataset+Order%5D+Private+Intake+%26+Invoice+Request">Confidential Order</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="confidential">
+      <div class="container">
+        <div class="confidential-box">
+          <div>
+            <span class="badge blue" style="margin-bottom:12px;">Confidential Mode &middot; Zero Public Keyword Exposure</span>
+            <h2>Never Publish Target Brands or Winning SKUs in a Public Issue</h2>
+            <p>
+              Enterprise research teams and cross-border sellers can keep competitive queries completely private. Open the prefilled Confidential Order ticket, check your package tier only, and leave sensitive keywords blank.
+            </p>
+            <ol class="conf-steps">
+              <li>Click the Confidential B2B Order button and choose your tier ($49 / $79 / $99 / $199).</li>
+              <li>Write <strong>CONFIDENTIAL</strong> in the scope field instead of your target brands or store URLs.</li>
+              <li>Receive a private transfer channel and PayPal / Commercial Invoice settlement link within <strong>4 hours</strong>.</li>
+            </ol>
+          </div>
+          <div class="conf-cta">
+            <a class="btn primary" href="https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&amp;title=%5BConfidential+Dataset+Order%5D+Private+Intake+%26+Invoice+Request">Open Confidential Order Ticket &rarr;</a>
+            <a class="btn" href="https://github.com/wangyanshang/china-data-mcp/blob/main/.github/ISSUE_TEMPLATE/custom-dataset-request.yml">Inspect Order Form Template</a>
+            <div class="conf-note">PayPal &middot; Commercial Invoice &middot; Apify Custom Task &middot; 4h private intake SLA</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="actors">
+      <div class="container">
+        <div class="section-head">
+          <h2>7 Identity-Verified Apify Store Actors</h2>
+          <p>Prefer self-serve pay-per-event API runs instead of bulk packs? All 7 Actors under the verified <strong>edgy_dock</strong> creator profile run live online with zero local cookie setup.</p>
+        </div>
+        <div class="grid-actors">
+          <article class="actor-card">
+            <div>
+              <div class="actor-top">
+                <div class="actor-name">meituan-dianping-scraper</div>
+                <span class="badge amber">#1 Ranked</span>
+              </div>
+              <p class="actor-desc">China dining &amp; retail POIs, ratings, average spend, group deals, district coordinates, and review counts.</p>
+            </div>
+            <a class="btn secondary small" href="https://apify.com/edgy_dock/meituan-dianping-scraper">Run Online on Apify &rarr;</a>
+          </article>
+
+          <article class="actor-card">
+            <div>
+              <div class="actor-top">
+                <div class="actor-name">xiaohongshu-rednote-scraper</div>
+                <span class="badge green">Verified</span>
+              </div>
+              <p class="actor-desc">RedNote keyword notes, creator metadata, likes, collects, comments, and consumer trend signals.</p>
+            </div>
+            <a class="btn secondary small" href="https://apify.com/edgy_dock/xiaohongshu-rednote-scraper">Run Online on Apify &rarr;</a>
+          </article>
+
+          <article class="actor-card">
+            <div>
+              <div class="actor-top">
+                <div class="actor-name">china-shopify-importer</div>
+                <span class="badge green">Verified</span>
+              </div>
+              <p class="actor-desc">1688, Taobao, and AliExpress offers translated and mapped to 28-column USD Shopify product CSV rows.</p>
+            </div>
+            <a class="btn secondary small" href="https://apify.com/edgy_dock/china-shopify-importer">Run Online on Apify &rarr;</a>
+          </article>
+
+          <article class="actor-card">
+            <div>
+              <div class="actor-top">
+                <div class="actor-name">douyin-tiktok-cn-scraper</div>
+                <span class="badge green">Verified</span>
+              </div>
+              <p class="actor-desc">Douyin keyword and trending videos with play counts, likes, comments, creator stats, and timestamps.</p>
+            </div>
+            <a class="btn secondary small" href="https://apify.com/edgy_dock/douyin-tiktok-cn-scraper">Run Online on Apify &rarr;</a>
+          </article>
+
+          <article class="actor-card">
+            <div>
+              <div class="actor-top">
+                <div class="actor-name">weibo-scraper</div>
+                <span class="badge green">Verified</span>
+              </div>
+              <p class="actor-desc">Public sentiment posts, hot-search topics, repost/comment/attitude counts, and author profiles.</p>
+            </div>
+            <a class="btn secondary small" href="https://apify.com/edgy_dock/weibo-scraper">Run Online on Apify &rarr;</a>
+          </article>
+
+          <article class="actor-card">
+            <div>
+              <div class="actor-top">
+                <div class="actor-name">federal-register-rule-monitor</div>
+                <span class="badge green">Verified</span>
+              </div>
+              <p class="actor-desc">US Federal Register tariff, trade, and regulatory filing intelligence structured for automated monitoring.</p>
+            </div>
+            <a class="btn secondary small" href="https://apify.com/edgy_dock/federal-register-rule-monitor">Run Online on Apify &rarr;</a>
+          </article>
+
+          <article class="actor-card">
+            <div>
+              <div class="actor-top">
+                <div class="actor-name">pypi-release-intelligence</div>
+                <span class="badge green">Verified</span>
+              </div>
+              <p class="actor-desc">PyPI package release timelines, wheel availability, upload timestamps, and yanked release flags.</p>
+            </div>
+            <a class="btn secondary small" href="https://apify.com/edgy_dock/pypi-release-intelligence">Run Online on Apify &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="samples">
+      <div class="container">
+        <div class="section-head">
+          <h2>5-Platform JSON Schema Sample Previews</h2>
+          <p>Synthetic, PII-free sample records matching our live Apify Actor output fields 1:1. Expand any platform below to verify column names before ordering.</p>
+        </div>
+        <div class="sample-list">
+          <details class="sample" open>
+            <summary>1. Meituan &amp; Dianping POIs &amp; Deals (Starter $49 Schema)</summary>
+            <pre>{
+  "source": "search",
+  "shopId": "SAMPLE_DP_SH_0001",
+  "name": "Huaqiao Specialty Coffee Roasters (Anfu Rd)",
+  "cityName": "Shanghai",
+  "districtName": "Xuhui District",
+  "areaName": "Anfu Road",
+  "category": "Specialty Coffee",
+  "avgPrice": 46.0,
+  "avgScore": 4.8,
+  "allCommentNum": 3820,
+  "shopUrl": "https://www.dianping.com/shop/SAMPLE_DP_SH_0001",
+  "dealId": "SAMPLE_DEAL_1001",
+  "title": "Single-Origin Pour-Over + Croissant Set",
+  "price": 38.0,
+  "originalPrice": 56.0,
+  "soldCount": 1420,
+  "dealUrl": "https://www.dianping.com/deal/SAMPLE_DEAL_1001",
+  "cityId": 1,
+  "pinyin": "shanghai",
+  "province": "Shanghai",
+  "latitude": 31.2145,
+  "longitude": 121.4412
+}</pre>
+          </details>
+
+          <details class="sample">
+            <summary>2. Xiaohongshu (RedNote) Consumer Trend Notes (Growth $79 Schema)</summary>
+            <pre>{
+  "source": "search",
+  "noteId": "678900000000000000000001",
+  "title": "Winter Ceramide Barrier Cream 14-Day Wear Test (Dry Skin)",
+  "authorNickname": "SampleSkincareLab",
+  "likedCount": 14820,
+  "collectedCount": 5310,
+  "commentCount": 428,
+  "noteUrl": "https://www.xiaohongshu.com/explore/678900000000000000000001",
+  "commentId": null,
+  "userId": "sample_xhs_user_001",
+  "createdAt": 1766995200
+}</pre>
+          </details>
+
+          <details class="sample">
+            <summary>3. 1688-to-Shopify Cross-Border Product Catalog (Pro $99 Schema)</summary>
+            <pre>{
+  "handle": "portable-titanium-pour-over-kettle-600ml",
+  "titleEn": "Portable Titanium Pour-Over Coffee Kettle (600ml, Ultralight)",
+  "vendor": "FACTORY-042",
+  "variantsCount": 4,
+  "minShopifyPrice": 34.9,
+  "currency": "USD",
+  "moq": 20,
+  "sourceUrl": "https://detail.1688.com/offer/700000000001.html"
+}</pre>
+          </details>
+
+          <details class="sample">
+            <summary>4. Douyin Short-Video Engagement &amp; Trends (Growth $79 Schema)</summary>
+            <pre>{
+  "source": "search",
+  "awemeId": "7450000000000000001",
+  "title": "2026 Portable Espresso Maker Field Review in Alpine Camp",
+  "authorNickname": "SampleOutdoorGear",
+  "diggCount": 18600,
+  "playCount": 482000,
+  "commentCount": 940,
+  "awemeUrl": "https://www.douyin.com/video/7450000000000000001",
+  "commentId": null,
+  "userId": "sample_dy_user_001",
+  "createdAt": 1766998800
+}</pre>
+          </details>
+
+          <details class="sample">
+            <summary>5. Weibo Public Sentiment &amp; Hot Topics (Custom $199 Schema)</summary>
+            <pre>{
+  "source_scrape": "search",
+  "postId": "5120000000000001",
+  "text": "#NewEnergyVehicles# Q4 fast-charging network coverage expanded across Tier-2 cities with 800V stalls.",
+  "authorName": "SampleAutoObserver",
+  "repostsCount": 1240,
+  "commentsCount": 468,
+  "attitudesCount": 5890,
+  "postUrl": "https://weibo.com/5120000000/SamplePost001",
+  "commentId": null,
+  "userId": "sample_wb_user_001",
+  "createdAt": "2026-12-30T08:15:00+08:00"
+}</pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="container">
+        <div class="section-head">
+          <h2>1-Click MCP Setup via uvx</h2>
+          <p>Requires Python 3.10+ and your own Apify token ($5/month free platform credit). Zero third-party Python dependencies.</p>
+        </div>
+        <div class="code-panel">
+          <code>APIFY_TOKEN="apify_api_YOUR_TOKEN_HERE" uvx --from git+https://github.com/wangyanshang/china-data-mcp china-data-mcp</code>
+        </div>
+      </div>
+    </section>
+
+    <section id="history">
+      <div class="container">
+        <div class="section-head">
+          <h2>Release History</h2>
+        </div>
+        <div class="history-list">
+          <div class="history-item">
+            <div class="history-date">2027-01-01</div>
+            <div class="history-ver">v0.2.0</div>
+            <div>Launched public dataset storefront with 4 ready-to-ship 2027 China dataset packs ($49 / $79 / $99 / $199), Confidential B2B order intake workflow, 7 verified Apify Store links, and 5 interactive JSON schema previews.</div>
+          </div>
+          <div class="history-item">
+            <div class="history-date">2026-12-31</div>
+            <div class="history-ver">v0.2.0</div>
+            <div>Added zero-config integration recipes for Claude Desktop, Cursor, and Shopify CSV exports, plus synthetic 5-row schema sample fixtures across all 5 major platforms.</div>
+          </div>
+          <div class="history-item">
+            <div class="history-date">2026-12-30</div>
+            <div class="history-ver">v0.1.0</div>
+            <div>Initial open-source MIT release of the zero-dependency China Data MCP server wrapping 7 Identity-Verified Apify Actors.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>MIT Licensed &middot; Public market data workflows only &middot; Zero PII stored</div>
+      <div>
+        <a href="https://github.com/wangyanshang/china-data-mcp">GitHub</a> &middot;
+        <a href="https://apify.com/edgy_dock">Apify Store</a> &middot;
+        <a href="https://github.com/wangyanshang/china-data-mcp/issues/new?template=custom-dataset-request.yml&amp;title=%5BConfidential+Dataset+Order%5D+Private+Intake+%26+Invoice+Request">Confidential Order</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
